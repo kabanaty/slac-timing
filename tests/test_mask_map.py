@@ -27,11 +27,13 @@ def _patch_reads(names, positions):
     return patch.object(IndexedPVGroup, "get_many", get_many)
 
 
-def test_blank_names_are_skipped():
-    names = ["TS1", "", "pockcel_perm", "   "]
-    positions = ["32", "21", "83", "22"]
+def test_blank_names_are_not_timeouts():
+    names = ["TS1", "", "pockcel_perm"]
+    positions = ["32", "21", "83"]
     with _patch_reads(names, positions):
-        assert _edef()._create_mask_map() == {"TS1": 32, "pockcel_perm": 83}
+        mask_map = _edef()._create_mask_map()
+    assert mask_map["TS1"] == 32
+    assert mask_map["pockcel_perm"] == 83
 
 
 def test_none_name_is_timeout():

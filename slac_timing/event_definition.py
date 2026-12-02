@@ -222,13 +222,12 @@ class EventDefinition(Buffer):
                 msg += f"\npv={pvs[i + 1].pvname}, value={out[i]}"
             raise ReservationError(msg)
 
-        names = _get_many(self.pvs.pnbn_names)
-        positions = _get_many(self.pvs.pnbn_positions)
-        return {
-            name: int(position)
-            for name, position in zip(names, positions)
-            if name.strip()
-        }
+        return dict(
+            zip(
+                _get_many(self.pvs.pnbn_names),
+                map(int, _get_many(self.pvs.pnbn_positions)),
+            )
+        )
 
 
 def _to_int32(word: int) -> int:
